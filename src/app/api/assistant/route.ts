@@ -7,6 +7,8 @@ import type { Department } from "@/lib/types";
 
 export const maxDuration = 60;
 
+/** Separates an answer from an error that happened part-way through the stream. */
+const ERR_MARK = "\u001eERR:";
 const json = (status: number, error: string) => Response.json({ error }, { status });
 
 export async function POST(req: Request) {
@@ -61,7 +63,7 @@ export async function POST(req: Request) {
         tokensOut = final.usage.output_tokens;
       } catch (e) {
         const msg = e instanceof Anthropic.APIError ? (e.status === 401 ? "The configured API key was rejected." : e.status === 429 ? "The AI provider is rate-limiting requests. Try again in a moment." : "The AI provider returned an error.") : "The answer was interrupted.";
-        controller.enqueue(enc.encode(`\n\n— ${msg}`));
+        controller.enqueue(enc.encode(`${ERR_MARK}${msg}`)); // the client turns this into an error bubble
       } finally {
         try {
           create("aiUsage", { id: nextId("AI"), date: today, department: dept, personId, tokensIn, tokensOut, queries: 1, model });

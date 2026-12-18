@@ -106,7 +106,12 @@ export function AssistantPanel({ userKey, name, roleLabel, scope, linkable, sugg
           const { value, done } = await reader.read();
           if (done) break;
           acc += dec.decode(value, { stream: true });
-          setMsgs([...history, { role: "assistant", content: acc }]);
+          const cut = acc.indexOf("\u001eERR:");
+          if (cut >= 0) {
+            const partial = acc.slice(0, cut).trim();
+            const err: Msg = { role: "assistant", content: acc.slice(cut + 5), error: true };
+            setMsgs(partial ? [...history, { role: "assistant", content: partial }, err] : [...history, err]);
+          } else setMsgs([...history, { role: "assistant", content: acc }]);
         }
       }
     } catch (e) {

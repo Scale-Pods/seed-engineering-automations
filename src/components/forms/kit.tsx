@@ -40,4 +40,5 @@ export function useRun() {
 
 export const opts = (items: { id: string; name: string; sub?: string }[]) => items.map((i) => ({ value: i.id, label: i.name, sub: i.sub }));
 export const fieldErr = (e: { field?: string; message: string } | null, name: string) => (e?.field === name ? e.message : undefined);
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export const formErr = (..._args: unknown[]) => null; // errors are shown as toasts (see useRun)

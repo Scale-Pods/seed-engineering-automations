@@ -79,8 +79,8 @@ async function Content({ searchParams }: { searchParams: PageProps<"/portal/task
                   <td data-label="Project">{r.projectName(t.projectId)}</td>
                   <td data-label="Assignee"><PersonLine id={t.assigneeId} name={r.nameOf(t.assigneeId)} /></td>
                   <td data-label="Priority"><Badge tone={PRIORITY[t.priority].tone}>{PRIORITY[t.priority].label}</Badge></td>
-                  <td data-label="Status"><Badge tone={r.isOverdue(t) ? "red" : TASK_STATUS[t.status].tone}>{r.isOverdue(t) ? "Overdue" : TASK_STATUS[t.status].label}</Badge></td>
-                  <td data-label="Due" className="nowrap">{fmtDate(t.due)}<span className="cell-sub" style={{ color: r.isOverdue(t) ? "var(--red)" : undefined }}>{t.status === "done" ? `Closed ${fmtDate(t.completedAt, false)}` : relativeDays(t.due, r.today)}</span></td>
+                  <td data-label="Status"><Badge tone={TASK_STATUS[t.status].tone}>{TASK_STATUS[t.status].label}</Badge></td>
+                  <td data-label="Due" className="nowrap">{fmtDate(t.due)}<span className="cell-sub" style={{ color: r.isOverdue(t) ? "var(--red)" : undefined }}>{t.status === "done" ? `Closed ${fmtDate(t.completedAt, false)}` : r.isOverdue(t) ? `Overdue · ${relativeDays(t.due, r.today)}` : relativeDays(t.due, r.today)}</span></td>
                 </tr>))}</tbody>
             </table></div>
             <Pager path="/portal/tasks" sp={sp} page={pg.page} pages={pg.pages} />

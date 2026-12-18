@@ -9,8 +9,7 @@
     "dev:native": "next dev",
     "build:native": "next build",
     "lint": "eslint",
-    "typecheck": "cross-env NEXT_TEST_WASM_DIR=./node_modules/@next/swc-wasm-nodejs next typegen && tsc --noEmit",
-    "test": "playwright test"
+    "typecheck": "cross-env NEXT_TEST_WASM_DIR=./node_modules/@next/swc-wasm-nodejs next typegen && tsc --noEmit"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.22.0",

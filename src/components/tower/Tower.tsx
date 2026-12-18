@@ -1,8 +1,9 @@
+import { LeaveRequestButton } from "@/components/forms/BizForms";
 import { AlertTriangle, ArrowRight, CalendarClock, Mail, ShieldAlert } from "lucide-react";
 import Link from "next/link";
 import { Avatar, Badge, Card, Empty, PageHead, Progress, StageRuler, TitleBlock } from "@/components/ui/bits";
 import { BarChart, Donut, HBars, LineChart } from "@/components/charts";
-import { canSeeFees } from "@/lib/access";
+import { can, canSeeFees } from "@/lib/access";
 import { STAGE_LABEL } from "@/lib/data/seed";
 import { aiSeries, approvalSeries, delivery, leadMetrics, leadSeries, nextMilestone, projectProgress, taskSeries, workforce } from "@/lib/data/metrics";
 import type { Repo } from "@/lib/data/repo";
@@ -26,10 +27,12 @@ export function TowerHead({ r }: { r: Repo }) {
 }
 
 export function Tower({ r, range }: { r: Repo; range: Range }) {
+  // Roles that cannot open the People page still need a way to ask for leave.
+  const leave = !r.can("people") && can(r.role, "leave.request") ? <div className="toolbar" style={{ justifyContent: "flex-end" }}><LeaveRequestButton today={r.today} /></div> : null;
   switch (r.role) {
-    case "business_development": return <DeskBD r={r} range={range} />;
+    case "business_development": return <>{leave}<DeskBD r={r} range={range} /></>;
     case "hr": return <DeskHR r={r} />;
-    case "senior_engineer": case "design_engineer": return <DeskEngineer r={r} range={range} />;
+    case "senior_engineer": case "design_engineer": return <>{leave}<DeskEngineer r={r} range={range} /></>;
     default: return <Portfolio r={r} range={range} />;
   }
 }
